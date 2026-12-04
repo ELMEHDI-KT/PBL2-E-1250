@@ -1,0 +1,67 @@
+SIMULATEUR PBL2 – POSTE DE CONDUITE E-1250
+Application installable sur PC (Windows, Mac, Linux), Android, iPhone et iPad.
+Elle fonctionne ensuite sans internet.
+
+Contenu du dossier
+------------------
+index.html              le simulateur
+manifest.webmanifest    nom, icône et couleurs de l'application
+sw.js                   fonctionnement hors ligne
+icon-*.png, apple-touch-icon.png, favicon-32.png   icônes
+
+Ne renommez pas ces fichiers et gardez-les ensemble dans le même dossier.
+
+
+ÉTAPE 1 – METTRE L'APPLICATION EN LIGNE (une seule fois, gratuit)
+-----------------------------------------------------------------
+L'installation exige une adresse en https. Deux méthodes simples :
+
+A) Netlify Drop (le plus simple, 2 minutes)
+   1. Décompressez le fichier zip.
+   2. Sur un PC, ouvrez https://app.netlify.com/drop
+   3. Glissez-déposez le DOSSIER décompressé dans la page.
+   4. Netlify donne une adresse du type https://xxxx.netlify.app
+      Créez un compte gratuit pour que le site reste en ligne et pour
+      pouvoir changer le nom (ex. : pbl2-e1250.netlify.app).
+
+B) GitHub Pages
+   1. Créez un compte sur github.com, puis un nouveau dépôt public (ex. : pbl2).
+   2. « Add file » > « Upload files » : envoyez tous les fichiers du dossier.
+   3. « Settings » > « Pages » > Source : « Deploy from a branch », branche main, dossier / (root).
+   4. L'adresse est https://VOTRE-NOM.github.io/pbl2/
+
+Partagez ensuite cette adresse : chacun installe l'application chez lui.
+
+
+ÉTAPE 2 – INSTALLER L'APPLICATION
+---------------------------------
+PC (Chrome ou Edge)
+   Ouvrez l'adresse, puis cliquez sur l'icône « Installer » à droite de la barre
+   d'adresse (ou menu ⋮ > « Installer PBL2 E-1250 »).
+   L'application apparaît dans le menu Démarrer / le Bureau.
+
+Android (Chrome)
+   Ouvrez l'adresse, puis menu ⋮ > « Installer l'application »
+   (ou « Ajouter à l'écran d'accueil »).
+
+iPhone / iPad (Safari obligatoire)
+   Ouvrez l'adresse dans Safari, touchez le bouton Partager (carré avec flèche),
+   puis « Sur l'écran d'accueil ».
+
+Après la première ouverture avec internet, l'application marche hors ligne.
+Conseil sur téléphone : tournez l'écran en paysage pour voir le pupitre et le
+schéma côte à côte. Le son démarre au premier appui sur l'écran.
+
+
+METTRE À JOUR L'APPLICATION
+---------------------------
+Remplacez index.html sur Netlify ou GitHub, et changez dans sw.js la ligne
+   const CACHE = "pbl2-e1250-v1";
+en "pbl2-e1250-v2" (puis v3, etc.). Les appareils reçoivent la nouvelle
+version à la prochaine ouverture avec internet.
+
+
+UTILISATION SANS INSTALLATION
+-----------------------------
+Le fichier index.html s'ouvre aussi directement dans un navigateur sur PC
+(double-clic), mais sans icône ni mode hors ligne garanti.
