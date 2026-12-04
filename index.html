@@ -740,7 +740,7 @@ const SFX={
  beep:()=>auTone(1400,.09,.18,"sine"),                                       /* touches GSM-R */
  alarme:()=>{[0,.35,.7].forEach(d=>{auTone(880,.25,.25,"square",d);auTone(660,.12,.2,"square",d+.25)})} /* alarme CP < 6 bars */
 };
-function snd(k){if(!AU.on)return;auInit();if(AU.ctx&&AU.ctx.state==="suspended")AU.ctx.resume();SFX[k]&&SFX[k]()}
+function snd(k){if(!AU.on)return;auUnlock();SFX[k]&&SFX[k]()}
 const SND_OF={mfpb:"lever",mfd:"lever",zfpb:"rotary",zsur:"toggle",bpurg:"click",bpgd:"click",bppcf:"click"};
 function audioTick(dt){if(!AU.ctx)return;const cf=S.on?cfBar():0,cur={CG:S.CG,RE:S.RE,cf};
  if(!AU.on||!S.on||dt<=0){["cgEx","cgFill","cfFill","cfEx","comp"].forEach(k=>auSet(AU.ch[k],0,.05));AU.prev=cur;return}
@@ -754,7 +754,12 @@ function audioTick(dt){if(!AU.ctx)return;const cf=S.on?cfBar():0,cur={CG:S.CG,RE
  if(S.cpUrg&&!AU.lastCpUrg)SFX.alarme();AU.lastCpUrg=!!S.cpUrg}
 function sndToggle(){AU.on=!AU.on;try{localStorage.setItem("pbl2_son",AU.on?"1":"0")}catch(e){}if(AU.on){auInit();AU.ctx&&AU.ctx.resume()}else if(AU.ctx)["cgEx","cgFill","cfFill","cfEx","comp"].forEach(k=>auSet(AU.ch[k],0,.05));
  const b=$("snd");b.setAttribute("aria-pressed",AU.on);b.textContent=AU.on?"🔊 Son":"🔇 Son"}
-window.addEventListener("pointerdown",()=>{if(AU.on){auInit();if(AU.ctx&&AU.ctx.state==="suspended")AU.ctx.resume()}},{capture:true});
+/* iPhone/iPad : jouer même en mode silencieux, et débloquer l’audio sur un vrai geste (touchend/click) */
+try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+function auUnlock(){if(!AU.on)return;auInit();const c=AU.ctx;if(!c)return;if(c.state!=="running")c.resume().catch(()=>{});
+ if(!AU.unlocked){try{const b=c.createBuffer(1,1,22050),src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.start(0);AU.unlocked=true}catch(e){}}}
+["pointerdown","touchend","click","keydown"].forEach(ev=>window.addEventListener(ev,auUnlock,{capture:true,passive:true}));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&AU.ctx&&AU.ctx.state!=="running"&&AU.on)AU.ctx.resume().catch(()=>{})});
 function act(id){
  if(id.startsWith("man")){note(id,"Lecture du manomètre");return}
  if(["cld","zfcd","cph","bpsab"].includes(id)){note(id,"Consultation de l’organe");return}
