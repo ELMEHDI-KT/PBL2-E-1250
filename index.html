@@ -68,7 +68,10 @@ svg.cab{position:absolute;inset:0;width:100%;height:100%;display:block;touch-act
  .ov{font-size:.62rem;padding:2px 6px}
  .cmt{display:none!important}
  .gauges{display:none!important}
- body.fs .tb{display:none!important}
+ body.fs:not(.mn) .tb{display:none!important}
+ body.fs.mn .tb{position:fixed!important;top:0;left:0;right:34px;z-index:55;margin:0!important;box-shadow:0 6px 18px rgba(0,0,0,.55);animation:mnd .18s ease-out}
+ body.fs.mn .gauges{display:grid!important;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--card);box-shadow:0 -6px 18px rgba(0,0,0,.45);animation:mnu .18s ease-out}
+ @keyframes mnd{from{transform:translateY(-100%)}to{transform:none}}@keyframes mnu{from{transform:translateY(100%)}to{transform:none}}
  #tbx{display:none;position:fixed;top:3px;right:4px;z-index:60;width:26px;height:22px;padding:0;border:1px solid rgba(255,255,255,.5);border-radius:6px;background:rgba(10,18,28,.85);color:#fff;font-size:.8rem;line-height:1}
  body.fs #tbx{display:block}
 }
@@ -1098,7 +1101,7 @@ function render(){
 let last=now();setInterval(()=>{const t=now(),dt=Math.min(.25,(t-last)/1000);last=t;tick(dt*SPD);render()},100);
 {const zb=$("zcp"),N=["CP1 + CP2","CP1 isolé","CP2 isolé","CP1 + CP2 isolés"];zb.onclick=()=>{S.iso=((S.iso||0)+1)%4;zb.textContent="Compresseurs : "+N[S.iso];if(S.iso)(t=>{const e=document.getElementById("toast")||(()=>{const d=document.createElement("div");d.id="toast";document.body.appendChild(d);return d})();e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2600)})("ZCP — "+N[S.iso]+(S.iso<3?" : le compresseur restant fonctionne entre 8 et 9,5 bar.":" : plus de production d’air."))}}
  $("start").onclick=()=>{Object.assign(S,{iso:0,noRel:false,pen:false,on:true,boot:0,bt:0,RE:0,CG:0,CP:0,CFd:0,pg:false,cfA:0,z:"service",m:"0",fd:"0",gd:false,gdRel:false,sur:false,urg:false,tmp:null,warn:"",flash:null});for(const k in ci)delete ci[k];GS.t0=now();GS.call=null;GS.end=0;GS.key=""};
-(()=>{const mq=matchMedia("(orientation:landscape) and (max-height:520px)"),rz=()=>setTimeout(()=>dispatchEvent(new Event("resize")),30);$("start").addEventListener("click",()=>{if(mq.matches){document.body.classList.add("fs");rz()}});$("tbx").onclick=()=>{document.body.classList.toggle("fs");rz()}})();
+(()=>{const mq=matchMedia("(orientation:landscape) and (max-height:520px)"),B=document.body;let tm;const cl=()=>{B.classList.remove("mn");clearTimeout(tm)},ar=()=>{clearTimeout(tm);tm=setTimeout(cl,10000)};$("start").addEventListener("click",()=>{if(mq.matches){B.classList.add("fs");cl()}});$("tbx").onclick=()=>{if(B.classList.toggle("mn"))ar();else clearTimeout(tm)};for(const e of [document.querySelector(".tb"),document.querySelector(".gauges")])e.addEventListener("click",()=>{if(B.classList.contains("mn"))ar()});mq.addEventListener("change",()=>{cl();if(!mq.matches)B.classList.remove("fs")})})();
 $("rst").onclick=()=>{exSet(false);EXS=null;exRender();$("zcp").textContent="Compresseurs : CP1 + CP2";SPD=.5;$("spd").value="0.5";$("sch").classList.remove("big");try{resetVB()}catch(e){}(t=>{const e=document.getElementById("toast")||(()=>{const d=document.createElement("div");d.id="toast";document.body.appendChild(d);return d})();e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)})("Simulateur réinitialisé")};
 $("xsur").onclick=()=>act("zsur");
 $("spd").onchange=e=>{SPD=+e.target.value};
