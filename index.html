@@ -801,7 +801,7 @@ sch.insertBefore(cv,zmr);
 const pb=document.createElement("div");pb.className="pb";pb.innerHTML='<span style="border-color:#0070c0">CP <b id="pbCP"></b></span><span style="border-color:#ff0000">CG <b id="pbCG"></b></span><span style="border-color:#00b0f0">RE <b id="pbRE"></b></span><span style="border-color:#ffc000">CF <b id="pbCF"></b></span>';sch.appendChild(pb);
 const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
 const px=img=>{octx.clearRect(0,0,W,H);octx.drawImage(img,0,0,W,H);return new Uint32Array(octx.getImageData(0,0,W,H).data.buffer.slice(0))};
-let OD=null,B=null,T=null,FL=null,CL=null,WV=null,FX=0,FRX=82,FXs=[],SX=82,FY=735,lastRun=false,vimg=ctx.createImageData(W,H),V=new Uint32Array(vimg.data.buffer),ready=false,tgt=-1,pend=null,tk=0,fp=[0,0,0],lastP=0;
+let OD=null,B=null,T=null,FL=null,CL=null,WV=null,FF1=0,EE1=0,FX=0,FRX=82,FXs=[],SX=82,FY=735,lastRun=false,vimg=ctx.createImageData(W,H),V=new Uint32Array(vimg.data.buffer),ready=false,tgt=-1,pend=null,tk=0,fp=[0,0,0],lastP=0;
 const glow=c=>{const r=c&255,g=(c>>8)&255,b=(c>>16)&255;return (255<<24)|(((b+(255-b)*.6)|0)<<16)|(((g+(255-g)*.6)|0)<<8)|((r+(255-r)*.6)|0)};
 const cls=c=>{const r=c&255,g=(c>>8)&255,b=(c>>16)&255;return (r>180&&g<90&&b<90)?1:(b>170&&g>130&&r<100)?2:(b>120&&r<70&&g<140&&g>70)?0:-1};
 async function init(){
@@ -840,10 +840,16 @@ const lv=()=>{if(!S.on)return[0,0,0];return[Math.min(1,S.CP/9),Math.min(1,S.CG/3
 function paint(force){
  if(!ready||!FL)return;const L=lv();
  if(!force&&Math.abs(L[0]-fp[0])<.002&&Math.abs(L[1]-fp[1])<.002&&Math.abs(L[2]-fp[2])<.002)return;
- const mv=[Math.abs(L[0]-fp[0])>.0005,Math.abs(L[1]-fp[1])>.0005,Math.abs(L[2]-fp[2])>.0005];fp=L;
- const lim=[L[0]*250,L[1]*250,L[2]*250],band=.06*250;const o=OD,t=T,b=B,v=V;
+ const mv=[Math.abs(L[0]-fp[0])>.0005,Math.abs(L[1]-fp[1])>.0005,Math.abs(L[2]-fp[2])>.0005];
+ const lim=[L[0]*250,L[1]*250,L[2]*250],band=.06*250;
+ /* CG : au remplissage l'air avance depuis le relais ; à la dépression le relais purge, donc la zone proche du relais se vide d'abord */
+ if(fp[1]<0){FF1=lim[1];EE1=0}else{const d=(L[1]-fp[1])*250;if(d>0){if(EE1>0)EE1=Math.max(0,EE1-d);else FF1=Math.min(250,FF1+d)}else if(d<0){EE1=Math.min(FF1,EE1-d)}}
+ if(EE1<=0){EE1=0;FF1=lim[1]}if(L[1]<.004){FF1=0;EE1=0}
+ fp=L;const o=OD,t=T,b=B,v=V;
  const map=[0,1,2];// classe 0=CP (canal R), 1=CG (canal G), 2=RE (canal B)
- for(let j=0;j<FL.length;j++){const k=FL[j],c=CL[j],ov=WV[j],lm=lim[c];
+ for(let j=0;j<FL.length;j++){const k=FL[j],c=CL[j],ov=WV[j];
+  if(c===1){if(FF1>0&&ov<=FF1&&(EE1===0||ov>EE1)){v[k]=(mv[1]&&EE1===0&&FF1<249&&ov>FF1-band)?glow(t[k]):t[k]}else v[k]=b[k];continue}
+  const lm=lim[c];
   if(ov<=lm&&lm>0){v[k]=(mv[c]&&lm<249&&ov>lm-band)?glow(t[k]):t[k]}else v[k]=b[k]}
  bctx.putImageData(vimg,0,0);dirty=1;{let x=SX,gap=0;for(let xx=SX;xx<W-2;xx++){let hit=false;for(let yy=FY-1;yy<=FY+1;yy++){const k=yy*W+xx;if(v[k]!==b[k]&&cls(v[k])===0){hit=true;break}}if(hit){x=xx;gap=0}else if(++gap>14)break}FRX=x}}
 /* compresseur (source de CP) + circulation de l'air le long de la conduite principale */
