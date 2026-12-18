@@ -853,7 +853,7 @@ function ext(ts){
  ctx.save();ctx.strokeStyle=on&&S.CP>.05?blue:"#ed7d31";ctx.lineWidth=on&&S.CP>.05?3.4:2;ctx.beginPath();ctx.moveTo(cx+r,cy);ctx.lineTo(SX,cy);ctx.stroke();
  ctx.fillStyle=on&&S.CP>.05?"#cfe6f7":"#fff";ctx.strokeStyle=blue;ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();ctx.stroke();
  const a=run?(ts/1000)*Math.PI*2:-1.2;ctx.beginPath();ctx.arc(cx,cy,r-4,a,a+Math.PI*.55);ctx.stroke();
- ctx.fillStyle=blue;ctx.font="700 11px system-ui,Arial,sans-serif";ctx.textAlign="center";ctx.fillText("CP",cx,cy+4);ctx.font="600 10px system-ui,Arial,sans-serif";ctx.fillStyle="#333";ctx.fillText("Compresseur",cx+6,cy-r-5);ctx.restore();dirty=0}
+ ctx.fillStyle=blue;ctx.font="700 11px system-ui,Arial,sans-serif";ctx.textAlign="center";ctx.fillText("CP",cx,cy+4);ctx.font="600 10px system-ui,Arial,sans-serif";ctx.fillStyle="#333";ctx.fillText("Compresseur à piston",cx+34,cy-r-5);ctx.restore();dirty=0}
 function loop(ts){requestAnimationFrame(loop);if(cv.style.display==="none")return;if(ts-lastP<45)return;lastP=ts;paint(false);const run=!!(S&&S.on&&S.CP>.05&&S.CP<8.98);if(dirty||run||lastRun){ext(ts);lastRun=run}}
 window.__cv=cv;window.__cvPb=pb;
 window.__cvOn=()=>cv.style.display!=="none";
@@ -916,7 +916,7 @@ h+=box(700,410,120,100,"RELAIS");h+=tx(760,455,"RE → CG",{a:"middle",s:10})+tx
 h+=box(725,300,30,40,"")+box(785,300,30,40,"");
 h+=box(910,380,70,60,"Distributeur");
 h+=`<rect x="925" y="290" width="40" height="60" rx="5" fill="#fff" fill-opacity=".55" stroke="${C.or}" stroke-width="2"/><rect id="cf_f" x="927" y="348" width="36" height="0" fill="${C.cf}" opacity=".85"/>`+tx(945,282,"",{a:"middle",s:11,b:1,c:"#a06800",id:"t_cf"})+tx(945,324,"CF",{a:"middle",s:12,b:1,c:"#6b4a00"});
-h+=`<circle id="cmp" cx="40" cy="596" r="19" fill="#fff" stroke="${C.cp}" stroke-width="3"/><path id="cmp_s" d="M40 580 a16 16 0 0 1 14 8" fill="none" stroke="${C.cp}" stroke-width="3"/>`+tx(40,600,"CP",{a:"middle",s:11,b:1,c:C.cp})+tx(40,632,"",{a:"middle",s:10,b:1,c:C.cp,id:"t_cp"})+tx(40,573,"Compresseur",{a:"middle",s:9});
+h+=`<circle id="cmp" cx="40" cy="596" r="19" fill="#fff" stroke="${C.cp}" stroke-width="3"/><path id="cmp_s" d="M40 580 a16 16 0 0 1 14 8" fill="none" stroke="${C.cp}" stroke-width="3"/>`+tx(40,600,"CP",{a:"middle",s:11,b:1,c:C.cp})+tx(40,632,"",{a:"middle",s:10,b:1,c:C.cp,id:"t_cp"})+tx(40,573,"Compresseur à piston",{a:"start",s:9});
 h+=vv("v_dg",530,340)+vv("v_sur",490,372)+vv("v_sg",620,430)+vv("v_gd",890,525)+vv("v_n",800,548)+vv("v_fd",200,500)+vv("v_u",120,498);
 h+=tx(530,330,"VE DG",{a:"middle",s:8})+tx(490,392,"VE SUR",{a:"middle",s:8})+tx(642,434,"VE SG",{s:8})+tx(905,529,"VE GD",{s:8})+tx(790,552,"VE N",{a:"end",s:8})+tx(214,497,"M(FD)",{s:8})+tx(134,494,"BP(URG)",{s:8});
 h+=tx(842,553,"",{s:11,b:1,c:C.cg,id:"t_cg"})+tx(826,598,"Coupure",{s:8,a:"end"});
