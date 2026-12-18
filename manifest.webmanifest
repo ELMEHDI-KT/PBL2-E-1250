@@ -1,7 +1,7 @@
 {
   "name": "Simulateur PBL2 – Poste de conduite E-1250",
   "short_name": "PBL2 E-1250",
-  "description": "Simulateur du frein PBL2 de la locomotive ONCF E-1250 : pupitre, schéma pneumatique, exercices.",
+  "description": "Simulateur de la locomotive ONCF E-1250 : poste de conduite, circuits, équipements et exercices.",
   "lang": "fr",
   "id": "./",
   "start_url": "./index.html",
