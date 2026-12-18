@@ -1,5 +1,5 @@
 /* Service worker : met l'application en cache pour qu'elle fonctionne sans internet. */
-const CACHE = "pbl2-e1250-v6";
+const CACHE = "pbl2-e1250-v7";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png",
   "./icon-maskable-512.png", "./apple-touch-icon.png", "./favicon-32.png"];
 self.addEventListener("install", e => {
@@ -9,13 +9,14 @@ self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
-/* Réseau d'abord (pour recevoir les mises à jour), cache si hors ligne. */
+/* Cache d'abord : l'application s'ouvre tout de suite (même hors ligne).
+   En arrière-plan, la nouvelle version est téléchargée et sera utilisée à l'ouverture suivante. */
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET") return;
-  e.respondWith(fetch(e.request).then(r => {
-    if (r.ok && new URL(e.request.url).origin === location.origin) {
-      const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy));
-    }
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  const net = fetch(e.request).then(r => {
+    if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
     return r;
-  }).catch(() => caches.match(e.request, {ignoreSearch: true}).then(m => m || caches.match("./index.html"))));
+  }).catch(() => null);
+  e.waitUntil(net);
+  e.respondWith(caches.match(e.request, {ignoreSearch: true}).then(m => m || net.then(r => r || caches.match("./index.html"))));
 });
