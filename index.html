@@ -65,10 +65,8 @@ svg.cab{position:absolute;inset:0;width:100%;height:100%;display:block;touch-act
  #sch .pb{top:24px!important;flex-wrap:nowrap;gap:3px}#sch .pb span{font-size:.56rem!important;padding:0 4px!important;border-width:1.5px!important;border-radius:5px}
  #sch .dm{top:23px!important}#sch .dm button{font-size:.58rem!important;padding:1px 6px!important}
  .ov{font-size:.62rem;padding:2px 6px}
- .left{position:relative}
- .cmt{position:absolute!important;left:4px;right:4px;bottom:4px;z-index:5;max-height:64%!important;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;box-shadow:0 6px 18px rgba(0,0,0,.5);cursor:pointer;background:rgba(255,255,255,.96)}
- .cmt.pop{opacity:1;visibility:visible}
- .cmt .k{font-size:.5rem}.cmt .h{font-size:.7rem}.cmt .r{font-size:.6rem;grid-template-columns:44px 1fr!important}.cmt .b{font-size:.5rem;padding:1px 4px}
+ .cmt{display:none!important}
+}.cmt .h{font-size:.7rem}.cmt .r{font-size:.6rem;grid-template-columns:44px 1fr!important}.cmt .b{font-size:.5rem;padding:1px 4px}
 }
 @media (orientation:landscape) and (max-height:520px) and (max-width:760px){#sch .dm{top:42px!important}}
 @media (max-height:520px){.cmt canvas{display:none}.cmt{padding:4px 8px;max-height:36%}.cmt .r{font-size:.66rem}}
@@ -1095,7 +1093,6 @@ function render(){
 let last=now();setInterval(()=>{const t=now(),dt=Math.min(.25,(t-last)/1000);last=t;tick(dt*SPD);render()},100);
 {const zb=$("zcp"),N=["CP1 + CP2","CP1 isolé","CP2 isolé","CP1 + CP2 isolés"];zb.onclick=()=>{S.iso=((S.iso||0)+1)%4;zb.textContent="Compresseurs : "+N[S.iso];if(S.iso)(t=>{const e=document.getElementById("toast")||(()=>{const d=document.createElement("div");d.id="toast";document.body.appendChild(d);return d})();e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2600)})("ZCP — "+N[S.iso]+(S.iso<3?" : le compresseur restant fonctionne entre 8 et 9,5 bar.":" : plus de production d’air."))}}
  $("start").onclick=()=>{Object.assign(S,{iso:0,noRel:false,pen:false,on:true,boot:0,bt:0,RE:0,CG:0,CP:0,CFd:0,pg:false,cfA:0,z:"service",m:"0",fd:"0",gd:false,gdRel:false,sur:false,urg:false,tmp:null,warn:"",flash:null});for(const k in ci)delete ci[k];GS.t0=now();GS.call=null;GS.end=0;GS.key=""};
-(()=>{const mq=matchMedia("(orientation:landscape) and (max-height:520px)"),c=$("cmt");let key="",tm;const upd=()=>{const k=["cH","cA","cE","cF"].map(i=>$(i).textContent).join("|");if(k===key)return;key=k;if(!mq.matches||!$("cH").textContent||/^Aucun organe/.test($("cH").textContent))return;c.classList.add("pop");clearTimeout(tm);tm=setTimeout(()=>c.classList.remove("pop"),7000)};new MutationObserver(upd).observe(c,{childList:true,subtree:true,characterData:true});c.addEventListener("click",()=>{c.classList.remove("pop");clearTimeout(tm)})})();
 $("rst").onclick=()=>{exSet(false);EXS=null;exRender();$("zcp").textContent="Compresseurs : CP1 + CP2";SPD=.5;$("spd").value="0.5";$("sch").classList.remove("big");try{resetVB()}catch(e){}(t=>{const e=document.getElementById("toast")||(()=>{const d=document.createElement("div");d.id="toast";document.body.appendChild(d);return d})();e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)})("Simulateur réinitialisé")};
 $("xsur").onclick=()=>act("zsur");
 $("spd").onchange=e=>{SPD=+e.target.value};
