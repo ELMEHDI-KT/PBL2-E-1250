@@ -819,20 +819,22 @@ async function to(i){
  T=t;FL=Uint32Array.from(fl);CL=Uint8Array.from(cc);WV=new Uint8Array(FL.length);for(let j=0;j<FL.length;j++)WV[j]=OD[FL[j]*4+CL[j]];cpOrder();V.set(T);fp=[-1,-1,-1];paint(true)}
 /* ordre de remplissage de CP : l'air part du compresseur (bout gauche de la conduite principale) et avance le long des tuyaux */
 function cpOrder(){
- const idx=[];for(let j=0;j<FL.length;j++)if(CL[j]===0)idx.push(j);
- if(!idx.length){FX=0;return}
+ /* chaque fluide part de sa source : CP = compresseur, RE = détendeur pilote, CG = relais */
+ for(const c of [0,1,2]){
+ const idx=[];for(let j=0;j<FL.length;j++)if(CL[j]===c)idx.push(j);
+ if(!idx.length){continue}
  const M=new Int32Array(N).fill(-1);for(const j of idx)M[FL[j]]=j;
- let s0=-1,bx=1e9;for(const j of idx){const k=FL[j],x=k%W,y=(k/W)|0;if(y>=700&&x<bx){bx=x;s0=j}}
- if(s0<0)return;
- const D=new Int32Array(FL.length).fill(-1),q=new Int32Array(idx.length);let h=0,tl=0;D[s0]=0;q[tl++]=s0;let mx=0;
+ let s0=-1,bx=1e9;
+ if(c===0){for(const j of idx){const k=FL[j],x=k%W,y=(k/W)|0;if(y>=700&&x<bx){bx=x;s0=j}}}
+ else{const tx=c===1?1110:712,ty=c===1?500:560;for(const j of idx){const k=FL[j],x=k%W,y=(k/W)|0,dd=(x-tx)*(x-tx)+(y-ty)*(y-ty);if(dd<bx){bx=dd;s0=j}}}
+ if(s0<0)continue;
+ const D=new Int32Array(FL.length).fill(-1),q=new Int32Array(idx.length);let h=0,tl=0;D[s0]=0;q[tl++]=s0;let mx=1;
  while(h<tl){const j=q[h++],k=FL[j],x=k%W,y=(k/W)|0,d=D[j]+1;
   for(let dy=-2;dy<=2;dy++){const yy=y+dy;if(yy<0||yy>=H)continue;for(let dx=-2;dx<=2;dx++){const xx=x+dx;if(xx<0||xx>=W||(!dx&&!dy))continue;const n=M[yy*W+xx];if(n>=0&&D[n]<0){D[n]=d;if(d>mx)mx=d;q[tl++]=n}}}}
  let un=0;for(const j of idx){if(D[j]<0){un++;continue}WV[j]=Math.min(250,Math.round(250*D[j]/mx))}
- /* pixels non reliés (remplissages internes) : on leur donne la valeur du voisin relié le plus proche */
  if(un){for(const j of idx){if(D[j]>=0)continue;const k=FL[j],x=k%W,y=(k/W)|0;let best=-1,bd=1e9;for(let dy=-12;dy<=12;dy++){const yy=y+dy;if(yy<0||yy>=H)continue;for(let dx=-12;dx<=12;dx++){const xx=x+dx;if(xx<0||xx>=W)continue;const n=M[yy*W+xx];if(n>=0&&D[n]>=0){const dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=n}}}}if(best>=0)WV[j]=WV[best]}}
- /* position du front le long de la conduite principale (bas du schéma) */
- FXs=[];let ys=0,yn=0;for(const j of idx){if(D[j]<0)continue;const k=FL[j],y=(k/W)|0;if(y>=725&&y<=745){FXs.push([WV[j],k%W]);ys+=y;yn++}}if(yn)FY=Math.round(ys/yn)
- FXs.sort((a,b)=>a[0]-b[0]);SX=bx}
+ if(c===0){FXs=[];let ys=0,yn=0;for(const j of idx){if(D[j]<0)continue;const k=FL[j],y=(k/W)|0;if(y>=725&&y<=745){FXs.push([WV[j],k%W]);ys+=y;yn++}}if(yn)FY=Math.round(ys/yn);FXs.sort((a,b)=>a[0]-b[0]);SX=bx}
+ }}
 /* niveaux de remplissage = pressions réelles du simulateur */
 const lv=()=>{if(!S.on)return[0,0,0];return[Math.min(1,S.CP/9),Math.min(1,S.CG/3),Math.min(1,S.RE/3)]};
 function paint(force){
