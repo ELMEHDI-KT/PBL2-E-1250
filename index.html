@@ -867,7 +867,9 @@ window.__cv=cv;window.__cvPb=pb;
 window.__cvOn=()=>cv.style.display!=="none";
 window.__cvTo=(i)=>{to(i)};
 const _sf=showFrame;showFrame=function(i){_sf(i);if(cv.style.display!=="none")to(i)};
-const _r=render;render=function(){_r();if(S){const on=S.on;$("pbCP").textContent=on?S.CP.toFixed(1).replace(".",",")+" bar":"–";$("pbCG").textContent=on?S.CG.toFixed(1).replace(".",",")+" bar":"–";$("pbRE").textContent=on?S.RE.toFixed(1).replace(".",",")+" bar":"–";const cf=Math.max(S.cfA*3.8/100,S.CFd);$("pbCF").textContent=on?cf.toFixed(1).replace(".",",")+" bar":"–"}};
+/* le schéma se place entre la barre du titre et le commentaire du bas : aucun texte ne le recouvre */
+const fit=()=>{const a=$("cap").offsetHeight,m=$("msg").offsetHeight;for(const e of [cv,document.getElementById("dyn")]){if(!e||getComputedStyle(e).position!=="absolute")continue;e.style.top=a+"px";e.style.bottom="auto";e.style.height=Math.max(50,$("sch").clientHeight-a-m)+"px"}};addEventListener("resize",fit);
+const _r=render;render=function(){_r();try{fit()}catch(e){}if(S){const on=S.on;$("pbCP").textContent=on?S.CP.toFixed(1).replace(".",",")+" bar":"–";$("pbCG").textContent=on?S.CG.toFixed(1).replace(".",",")+" bar":"–";$("pbRE").textContent=on?S.RE.toFixed(1).replace(".",",")+" bar":"–";const cf=Math.max(S.cfA*3.8/100,S.CFd);$("pbCF").textContent=on?cf.toFixed(1).replace(".",",")+" bar":"–"}};
 init();
 })();
 
