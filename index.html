@@ -24,6 +24,7 @@
 
 
 
+
 <style>
 :root{--bg:#f6f8fa;--card:#fff;--tx:#17212b;--mut:#5a6775;--line:#c9d2dc;--acc:#c0362c;--air:#2f7fb8;--ok:#2e7d6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171e;--card:#18222c;--tx:#e8eef4;--mut:#9aa8b6;--line:#34414e;--acc:#ef6a5e;--air:#5ea8de;--ok:#4fb39b}}
@@ -223,6 +224,17 @@ svg.cab{position:absolute;inset:0;width:100%;height:100%;display:block;touch-act
 .vmnote{font-size:.74rem;opacity:.8;line-height:1.35}.vmnote li{margin:2px 0}
 .vmpid{display:flex;gap:6px;flex-wrap:wrap}
 @media (orientation:landscape) and (max-height:520px){#vm{padding:6px}#vm .in{padding:8px}.vmg{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+
+.vmhint{font-size:.62rem;text-transform:none;letter-spacing:0;color:#9db0c3;font-weight:400;margin-left:6px}
+#vmsc{cursor:zoom-in}
+#vmbigh{display:none}
+.vmb.big{position:fixed;inset:0;z-index:30;margin:0;border-radius:0;border:0;padding:14px;display:flex;flex-direction:column;color:#eef3f8;background:linear-gradient(rgba(10,18,28,.88),rgba(10,18,28,.96)),var(--bgimg) center/cover no-repeat #0f1822;overflow:auto}
+.vmb.big #vmbigh{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.vmb.big #vmsc{flex:1;min-height:200px;width:100%;cursor:zoom-out}
+.vmb.big .vmhint{display:none}
+.vmb.big #vmst{display:grid!important;grid-template-columns:repeat(3,auto 1fr);gap:3px 10px}
+.vmb.big #vmlb{display:grid!important}
+@media(min-width:821px) and (min-height:600px){#vm .vmg>div:nth-child(2){position:sticky;top:0;max-height:calc(100vh - 90px);overflow:auto}}
 </style>
 </head>
 <body>
@@ -232,7 +244,7 @@ svg.cab{position:absolute;inset:0;width:100%;height:100%;display:block;touch-act
 
 <main>
  <div class="tb">
-  <button id="start" class="primary">▶ Mise en service</button><button id="rst" title="Tout remettre à zéro">Réinitialiser</button>
+  <button id="start" class="primary">▶ Mise en service</button><button id="vtr" title="Manipulateur de traction">Traction</button><button id="rst" title="Tout remettre à zéro">Réinitialiser</button>
   <button data-loco="1250" aria-pressed="true">E-1250</button><button data-loco="1300" aria-pressed="false">E-1300</button>
   <span class="wg"><select id="spd" aria-label="Vitesse"><option value="0.25">très lente</option><option value="0.5" selected>lente</option><option value="1">normale</option><option value="2">rapide</option></select></span>
   <button id="zcp" title="Commutateur ZCP (bloc AUX1) : isoler un compresseur">Compresseurs : CP1 + CP2</button>
@@ -307,12 +319,11 @@ svg.cab{position:absolute;inset:0;width:100%;height:100%;display:block;touch-act
 <div class="vmb"><h4>À savoir</h4><ul class="vmnote"><li>Modèle pédagogique : les courants, vitesses et durées sont indicatifs.</li><li>Positions 1 et 2 = crans 1 et 2 <span class="vmcf">À confirmer</span></li><li>Valeurs de Ic en freinage (faible / moyen / fort) <span class="vmcf">À confirmer</span></li><li>Inversion AV ↔ AR refusée en marche, par précaution <span class="vmcf">À confirmer</span></li><li>Veille automatique (VA) : non simulée ici.</li></ul></div>
 </div>
 <div>
+<div class="vmb" id="vmscb"><h4>Circuit de puissance (couplage en cours) <span class="vmhint">touchez le schéma pour agrandir</span></h4><div id="vmbigh" class="vmx"><button type="button" id="vmbm">◀ Traction +</button><button type="button" id="vmbp2">Traction − / Frein ▶</button><button type="button" id="vmb0">Volant sur OFF</button><button type="button" id="vmbx">Réduire ✕</button></div><svg id="vmsc" viewBox="0 0 360 250"></svg><div class="vmnote" id="vmcs"></div><div class="vmk" id="vmst" style="display:none;margin-top:8px"></div><div class="vml" id="vmlb" style="display:none;margin-top:8px"></div></div>
 <div class="vmb"><h4>Voyants du pupitre</h4><div class="vml" id="vmlp"></div></div>
+<div class="vmb vmex"><h4>Que se passe-t-il ?</h4><div id="vmex"></div></div>
 <div class="vmb"><h4>État</h4><div class="vmcr" id="vmcr"></div><div class="vmk" id="vmk"></div></div>
 <div class="vmb"><h4>Conditions de marche</h4><div class="vmck" id="vmck"></div></div>
-<div class="vmb vmex"><h4>Que se passe-t-il ?</h4><div id="vmex"></div></div>
-<div class="vmb"><h4>Circuit de puissance (couplage en cours)</h4><svg id="vmsc" viewBox="0 0 360 250"></svg><div class="vmnote" id="vmcs"></div></div>
-
 </div></div></div></div>
 <button id="vmo" style="display:none" aria-hidden="true"></button>
 
@@ -1406,14 +1417,20 @@ function render(){
  $("vmex").innerHTML=explain(c);
  const sm=brake||S.pos==="F"?"F":(["S","SP","P"].includes(mode)?mode:"S");
  $("vmsc").innerHTML=sch(sm,s.cran,s.Im);
+ if(card.classList.contains("big")){$("vmst").innerHTML=K.map(k=>`<span>${k[0]}</span><b>${k[1]}</b>`).join("");$("vmlb").innerHTML=lampsHTML(c)}
  $("vmcs").textContent={S:"Série : 6 MT en série, 500 V par moteur.",SP:"Série-Parallèle : 2 branches de 3 MT, 1000 V par moteur.",P:"Parallèle : 3 branches de 2 MT, 1500 V par moteur.",F:"Freinage : moteurs en génératrices sur les résistances RD + RF."}[sm];
 }
 S.msgT=0;
 function tick(){if((S.inv==="AV"||S.inv==="AR")&&S.sim.v>.5)S.dir=S.inv;if(S.sim.v<=.5)S.dir=null;if(vm.style.display!=="block")return;const dt=.1*S.speedx;for(let i=0;i<S.speedx;i++)step(.1);if(S.msg.length&&++S.msgT>40){S.msg=[];S.msgT=0}render()}
 setInterval(tick,100);
 const opn=()=>{vm.style.display="block";vm.scrollTop=0;render()};
-$("vmo").onclick=opn;
-$("vmc").onclick=()=>{vm.style.display="none"};
+$("vmo").onclick=opn;if($("vtr"))$("vtr").onclick=opn;
+const card=$("vmscb");let ph=null;
+function big(on){if(on&&!card.classList.contains("big")){ph=document.createComment("vmscb");card.parentNode.insertBefore(ph,card);document.body.appendChild(card);card.classList.add("big")}else if(!on&&card.classList.contains("big")){card.classList.remove("big");ph.parentNode.insertBefore(card,ph);ph.remove()}render()}
+$("vmsc").addEventListener("click",()=>big(!card.classList.contains("big")));
+$("vmbx").onclick=()=>big(false);$("vmbm").onclick=()=>nav(-1);$("vmbp2").onclick=()=>nav(1);$("vmb0").onclick=()=>setPos("OFF");
+
+$("vmc").onclick=()=>{big(false);vm.style.display="none"};
 vm.addEventListener("click",e=>{if(e.target===vm)vm.style.display="none"});
 initCtl();render();
 window.__VM={S,step,render,setPos,conds,fcp};
