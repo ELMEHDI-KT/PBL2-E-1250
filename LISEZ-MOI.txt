@@ -56,8 +56,8 @@ schéma côte à côte. Le son démarre au premier appui sur l'écran.
 METTRE À JOUR L'APPLICATION
 ---------------------------
 Remplacez index.html sur Netlify ou GitHub, et changez dans sw.js la ligne
-   const CACHE = "pbl2-e1250-v43";
-en "pbl2-e1250-v44" (puis v45, etc.). Les appareils reçoivent la nouvelle
+   const CACHE = "pbl2-e1250-v44";
+en "pbl2-e1250-v45" (puis v46, etc.). Les appareils reçoivent la nouvelle
 version à la prochaine ouverture avec internet.
 
 
