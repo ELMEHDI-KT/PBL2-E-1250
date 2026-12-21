@@ -49,6 +49,7 @@
 
 
 
+
 <style>
 :root{--bg:#f6f8fa;--card:#fff;--tx:#17212b;--mut:#5a6775;--line:#c9d2dc;--acc:#c0362c;--air:#2f7fb8;--ok:#2e7d6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171e;--card:#18222c;--tx:#e8eef4;--mut:#9aa8b6;--line:#34414e;--acc:#ef6a5e;--air:#5ea8de;--ok:#4fb39b}}
@@ -1353,7 +1354,7 @@ const rbrk=c=>4.2*Math.pow(.62,c-9)+.3;
 const POSL=["P","SP","S","2","1","OFF","F"],ANG={P:-54.6,SP:-39,S:-22.2,"2":-6.1,"1":11,OFF:32.4,F:54.2},CX=903.6,CY=594.5;
 const MAXC={OFF:0,"1":1,"2":2,S:8,SP:14,P:18,F:14};
 const ZF={faible:100,moyen:150,fort:200};
-const S={key:"OFF",dj:false,inv:"OFF",pos:"OFF",ic:320,zf:"moyen",chr:"CHR1",bp:false,shunt:0,iso:[false,false,false],slip:false,speedx:1,
+const S={key:"OFF",dj:false,inv:"OFF",pos:"OFF",ic:320,zf:"moyen",chr:"CHR2",bp:false,shunt:0,iso:[false,false,false],slip:false,speedx:1,
  sim:{v:0,cran:0,mode:"T",acc:0,pr:0,rg:0,Im:0},msg:[],last:""};
 const E=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 function isoN(){return S.iso.filter(Boolean).length}
@@ -1420,7 +1421,7 @@ $("vmbp").addEventListener("pointerdown",bpd);
 const bpu=()=>{if(S.bp){S.bp=false;render()}};["pointerup","pointerleave","pointercancel"].forEach(ev=>$("vmbp").addEventListener(ev,bpu));
 {const NSV="http://www.w3.org/2000/svg",T={vmkey:"Clé MPA : OFF / PANTS / AUX",vminv:"Poignée d’inversion : FR / AV / OFF / AR",vmzf:"ZFCD : courant de freinage (faible / moyen / fort)",vmzfk:"ZFCD : touchez pour changer de position",vmch:"ZCHR : choix du shuntage CHR1 / CHR2",vmbp:"BPCHR : maintenir pour engager le shuntage",vmpat:"BP d’essai du patinage/enrayage (non simulé)",vmzck:"ZCHR : touchez pour changer CHR1 / CHR2",vmdj:"BPDJ : réarmer le disjoncteur DJ",vmcld:"Rhéostat CLD : tournez pour régler le courant Ic (100 à 620 A)",vmicm:"Ic − 10 A",vmicpl:"Ic + 10 A"};
 for(const k in T){const e=$(k);if(e){const t=document.createElementNS(NSV,"title");t.textContent=T[k];e.insertBefore(t,e.firstChild)}}}
-$("vmrs").onclick=()=>{S.pos="OFF";S.inv="OFF";S.ic=320;S.shunt=0;S.slip=false;S.iso=[false,false,false];S.msg=[];Object.assign(S.sim,{v:0,cran:0,mode:"T",acc:0,pr:0,rg:0,Im:0});S.key="OFF";S.dj=false;render()};
+$("vmrs").onclick=()=>{S.pos="OFF";S.inv="OFF";S.ic=320;S.shunt=0;S.slip=false;S.iso=[false,false,false];S.msg=[];Object.assign(S.sim,{v:0,cran:0,mode:"T",acc:0,pr:0,rg:0,Im:0});S.key="OFF";S.dj=false;S.chr="CHR2";render()};
 $("vmqs").onclick=()=>{S.key="AUX";S.dj=true;S.msg=["Locomotive mise en service : clé sur AUX, DJ fermé."];render()};
 $("vmdb").onclick=()=>{S.key="AUX";S.dj=true;S.inv="FR";S.pos="OFF";Object.assign(S.sim,{v:80,cran:0,mode:"T",acc:0,Im:0});S.msg=["Démo : 80 km/h, poignée sur FR. Placez le volant sur F."];render()};
 const fcp=()=>{const c=conds(),s=S.sim;if(S.pos==="F")return c.brOK&&s.cran===14;return c.trOK&&["S","SP","P"].includes(S.pos)&&s.cran===maxCran()&&s.cran>0};
