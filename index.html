@@ -57,6 +57,7 @@
 
 
 
+
 <style>
 :root{--bg:#f6f8fa;--card:#fff;--tx:#17212b;--mut:#5a6775;--line:#c9d2dc;--acc:#c0362c;--air:#2f7fb8;--ok:#2e7d6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171e;--card:#18222c;--tx:#e8eef4;--mut:#9aa8b6;--line:#34414e;--acc:#ef6a5e;--air:#5ea8de;--ok:#4fb39b}}
@@ -1454,7 +1455,7 @@ function sch(mode,cran,Im){const cols=COLS[mode],n=cols.length,xs=n===4?[55,145,
  if(mode==="S"){L(0,1,ymax+4);L(1,2,ymax+8);L(2,3,ymax+12);links+=`<path class="w${on?" cur":""}" ${cc} d="M${xs[0]},${top}V${top-14}H14"/>`;links+=`<path class="w${on?" cur":""}" ${cc} d="M${xs[3]},${bot[3]}V${gy}"/>`;lab="Ligne"}
  else if(mode==="SP"){L(0,1,ymax+4);L(2,3,ymax+8);links+=bus(0,2,top-14)+`<path class="w${on?" cur":""}" ${cc} d="M${xs[0]},${top}V${top-14}M${xs[2]},${top}V${top-14}M${xs[0]},${top-14}H14"/>`+bus(1,3,gy)+`<path class="w${on?" cur":""}" ${cc} d="M${xs[1]},${bot[1]}V${gy}M${xs[3]},${bot[3]}V${gy}"/>`;lab="Ligne"}
  else {links+=bus(0,n-1,top-14)+cols.map((c,i)=>`<path class="w${on?" cur":""}" ${cc} d="M${xs[i]},${top}V${top-14}M${xs[i]},${bot[i]}V${gy}"/>`).join("")+bus(0,n-1,gy);if(mode==="P")links+=`<path class="w${on?" cur":""}" ${cc} d="M${xs[0]},${top-14}H14"/>`;lab=mode==="P"?"Ligne":""}
- let end=`<path d="M${(xs[n-1]+xs[n-2])/2-8},${gy}h16M${(xs[n-1]+xs[n-2])/2-5},${gy+4}h10M${(xs[n-1]+xs[n-2])/2-2},${gy+8}h4" stroke="#cfe0f1" stroke-width="1.6"/>`;
+ const ex=mode==="S"?xs[n-1]:mode==="SP"?(xs[1]+xs[3])/2:(xs[0]+xs[n-1])/2;let end=`<path d="M${ex-8},${gy}h16M${ex-5},${gy+4}h10M${ex-2},${gy+8}h4" stroke="#cfe0f1" stroke-width="1.6"/>`;
  let head=mode==="F"?`<text x="8" y="${top-17}">Boucles fermées sur RD + RF (Q01)</text>`:`<text x="8" y="${top-17}">PT1/PT2 → DJ → ${mode==="S"?"6 MT en série":mode==="SP"?"2 × 3 MT":"3 × 2 MT"}</text>`;
  return `<g>${head}${wires}${links}${end}${items}</g>`}
 /* ---- render ---- */
