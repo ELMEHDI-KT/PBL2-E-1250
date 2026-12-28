@@ -63,6 +63,7 @@
 
 
 
+
 <style>
 :root{--bg:#f6f8fa;--card:#fff;--tx:#17212b;--mut:#5a6775;--line:#c9d2dc;--acc:#c0362c;--air:#2f7fb8;--ok:#2e7d6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171e;--card:#18222c;--tx:#e8eef4;--mut:#9aa8b6;--line:#34414e;--acc:#ef6a5e;--air:#5ea8de;--ok:#4fb39b}}
@@ -1206,7 +1207,7 @@ const pipe=(e,p,max,col)=>{if(p>0.05){e.setAttribute("stroke",col);e.setAttribut
 function upd(){
  if(!svgd.isConnected||svgd.style.display==="none")return;
  const on=S.on,boot=S.boot>=0&&S.boot<3,run=on&&!boot,svc=on&&S.z==="service"&&!S.urg;
- const DG=svc&&(S.boot===1||(run&&S.m==="D"&&S.RE<5&&!S.sur)),SG=run&&svc&&((S.m==="S"&&S.RE>3.0)||(S.RE>5.02&&!S.sur)),GD=run&&svc&&(S.gd||(S.gdRel&&S.RE<4.8)),SUR=run&&svc&&S.sur,N=on&&S.z==="neutre",urg=on&&S.urg,iso=on&&S.z==="isolement";
+ const DG=svc&&(S.boot===1||(run&&S.m==="D"&&S.RE<5&&!S.sur)),SG=run&&svc&&((S.m==="S"&&S.RE>3.0)||(S.fdp&&S.RE>4.6)||(S.RE>5.02&&!S.sur)),GD=run&&svc&&(S.gd||(S.gdRel&&S.RE<4.8)),SUR=run&&svc&&S.sur,N=on&&S.z==="neutre",urg=on&&S.urg,iso=on&&S.z==="isolement";
  const cfBar=on?Math.max(S.cfA*3.8/100,S.CFd):0,dCG=S.CG-P.cg,dCF=S.cfA-P.cf,dFD=S.CFd-P.cfd;P.cg=S.CG;P.cf=S.cfA;P.cfd=S.CFd;
  const MCH=on&&S.RE>=2.99,MCG=on&&S.RE<4.8;
  setW("l_b",on);setW("l_n",on&&S.z==="neutre");setW("l_s",on&&S.z==="service");setW("l_i",on&&S.z==="isolement");
@@ -1320,7 +1321,7 @@ function showFrame(i){
   if(k==="push"&&slideDir<0){ki=[{opacity:1,transform:"translateX(-100%)"},{opacity:1,transform:"translateX(0)"}];ko=[{opacity:1,transform:"translateX(0)"},{opacity:1,transform:"translateX(100%)"}]}
   on.animate(ki,o);off.animate(ko,o)}
  layer=1-layer;shown=i;shownAt=now();
- $("cap").textContent=F[i].t+(slide?" ("+(i+1)+"/"+F.length+")":"")+(innerWidth<=600?" · touchez pour agrandir":"");$("ovi").src=F[i].d}
+ $("cap").textContent=F[i].t+(i===11?" · RE et CG → 4,6 bar · CF → 0,4 bar":i===12?" · RE = CG = 4,6 bar · CF = 0,4 bar":"")+(slide?" ("+(i+1)+"/"+F.length+")":"")+(innerWidth<=600?" · touchez pour agrandir":"");$("ovi").src=F[i].d}
 function wantFrame(){let i=frameFor();if(S.tmp&&now()<S.tmp.u&&S.on&&!S.urg&&(S.z==="service"||S.tmp.i===20||S.tmp.i===26))i=S.tmp.i;return i}
 function render(){
  const want=wantFrame(),dwell=(window.__cvOn&&window.__cvOn())?120:Math.min(4500,1500/SPD);
