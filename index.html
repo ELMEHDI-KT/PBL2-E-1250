@@ -64,6 +64,7 @@
 
 
 
+
 <style>
 :root{--bg:#f6f8fa;--card:#fff;--tx:#17212b;--mut:#5a6775;--line:#c9d2dc;--acc:#c0362c;--air:#2f7fb8;--ok:#2e7d6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171e;--card:#18222c;--tx:#e8eef4;--mut:#9aa8b6;--line:#34414e;--acc:#ef6a5e;--air:#5ea8de;--ok:#4fb39b}}
@@ -539,7 +540,7 @@ function frameFor(){
  if(S.urg)return S.CG<.15?23:22;if(S.z==="isolement")return(S.RE<.05&&S.CG<.05)?25:24;if(S.z==="neutre")return 21;
  if(S.sur)return 17;if(S.gd)return 6;if(S.RE>5.02)return S.ov?8:18;if(S.gdRel&&S.RE<5)return S.RE<4.8?7:8;
  if(S.m==="D"&&S.RE<5)return S.RE<4.8?14:15;if(S.RE<4.99)return S.RE>4.55?(S.m==="S"?11:12):13;return 10}
-const MSG={1:"Appuyez sur « Mise en service » pour démarrer.",3:"Mise en service du compresseur.",4:"Mise en service du pupitre : RE et CG sont sous 3 bars et montent.",5:"RE et CG restent à 3,0 bars (manostat H). Appuyez sur BP(GD) ou mettez M(FPB) sur D pour monter vers 5 bars.",6:"Bouton grand débit enfoncé : desserrage rapide. Le RE et la CG montent jusqu’à environ 5,15 bars.",7:"Bouton GD relâché, RE < 4,8 bars : le desserrage continue.",8:"CG ≥ 4,8 bars : l’électrovalve grand débit n’est plus alimentée, retour progressif au petit débit. Le RE et la CG atteignent environ 5,15 bars puis redescendent à 5 bars en 60 secondes environ (durée raccourcie dans le simulateur).",9:"RE = 5 bars : desserrage rapide terminé.",10:"Marche : RE = CG = 5 bars, freins desserrés.",11:"Serrage gradué : première dépression. Quand le RE est à 5 bars, le RE et la CG descendent à 4,6 bars (réservoir RPD), même si M(FPB) est ramené à 0 avant. Les cylindres de frein (CF) reçoivent 0,4 bar.",12:"Première dépression terminée : RE = CG = 4,6 bars, M(FPB) sur 0. Le niveau de serrage est maintenu.",13:"Après la première dépression : serrage maintenu ou poursuivi par paliers.",14:"Desserrage gradué (3 < RE < 4,8 bars). À 4,8 bars, le manostat G permet le remplissage à 5 bars.",15:"Desserrage gradué (RE ≥ 4,8 bars).",16:"RE = 5 bars : desserrage terminé.",17:"Surcharge : la CG monte vers 5,4 bars pour desserrer complètement. La lampe LS(SUR) la signale.",18:"Élimination de la surcharge : retour lent vers 5 bars. Ne pas serrer pendant ce temps.",19:"Fin d’élimination de la surcharge.",20:"Neutre.",21:"Neutre : valves de coupure et d’isolement fermées, la CG est isolée. Sert à vérifier l’étanchéité de la CG (fuite maximale 0,3 bar par minute).",22:"Urgence : la CG se vide et le Neutre s’active (Z(FPB) passe sur Neutre).",23:"Urgence : CG vidée, Neutre activé : valves de coupure et d’isolement fermées. Appuyez une 2e fois sur BP(URG) pour réarmer.",24:"Isolement : vidange du RE et de la CG.",25:"Isolement : RE et CG vidés.",26:"Frein direct : n’agit que sur les freins de la locomotive. Pression maximale dans les cylindres limitée à 3,8 bars."};
+const MSG={1:"Appuyez sur « Mise en service » pour démarrer.",3:"Mise en service du compresseur.",4:"Mise en service du pupitre : RE et CG sont sous 3 bars et montent.",5:"RE et CG restent à 3,0 bars (manostat H). Appuyez sur BP(GD) ou mettez M(FPB) sur D pour monter vers 5 bars.",6:"Bouton grand débit enfoncé : desserrage rapide. Le RE et la CG montent jusqu’à environ 5,15 bars.",7:"Bouton GD relâché, RE < 4,8 bars : le desserrage continue.",8:"CG ≥ 4,8 bars : l’électrovalve grand débit n’est plus alimentée, retour progressif au petit débit. Le RE et la CG atteignent environ 5,15 bars puis redescendent à 5 bars en 60 secondes environ (durée raccourcie dans le simulateur).",9:"RE = 5 bars : desserrage rapide terminé.",10:"Marche : RE = CG = 5 bars, freins desserrés.",11:"Serrage gradué : première dépression seule. Quand le RE est à 5 bars, le RE et la CG descendent à 4,6 bars (réservoir RPD) et s’arrêtent là, même si M(FPB) reste sur S. Pour aller plus loin, ramenez M(FPB) sur 0 puis de nouveau sur S. Les cylindres de frein (CF) reçoivent 0,4 bar.",12:"Première dépression terminée : RE = CG = 4,6 bars, M(FPB) sur 0. Le niveau de serrage est maintenu.",13:"Vous avez dépassé la première dépression (RE < 4,6 bars) : serrage gradué après la première dépression, maintenu ou poursuivi par paliers.",14:"Desserrage gradué (3 < RE < 4,8 bars). À 4,8 bars, le manostat G permet le remplissage à 5 bars.",15:"Desserrage gradué (RE ≥ 4,8 bars).",16:"RE = 5 bars : desserrage terminé.",17:"Surcharge : la CG monte vers 5,4 bars pour desserrer complètement. La lampe LS(SUR) la signale.",18:"Élimination de la surcharge : retour lent vers 5 bars. Ne pas serrer pendant ce temps.",19:"Fin d’élimination de la surcharge.",20:"Neutre.",21:"Neutre : valves de coupure et d’isolement fermées, la CG est isolée. Sert à vérifier l’étanchéité de la CG (fuite maximale 0,3 bar par minute).",22:"Urgence : la CG se vide et le Neutre s’active (Z(FPB) passe sur Neutre).",23:"Urgence : CG vidée, Neutre activé : valves de coupure et d’isolement fermées. Appuyez une 2e fois sur BP(URG) pour réarmer.",24:"Isolement : vidange du RE et de la CG.",25:"Isolement : RE et CG vidés.",26:"Frein direct : n’agit que sur les freins de la locomotive. Pression maximale dans les cylindres limitée à 3,8 bars."};
 function tick(dt){
  if(!S.on)return;
  {let cp=S.CP;const io=S.iso||0;
@@ -560,10 +561,10 @@ function tick(dt){
  if(S.sur)RE=move(RE,5.4,.1*dt);
  else if(S.gd){RE=move(RE,5.15,.5*dt);S.gdRel=true;S.ov=true}
  else if(RE>5.001){if(S.m==="S"&&!S.ov)S.warn="Dépression pendant l’élimination de la surcharge : il faut refaire la surcharge.";RE=move(RE,5,(S.ov?.02:.06)*dt);if(RE<=5.02){RE=5;if(S.ov){S.ov=false;tmp(9,1500)}else tmp(19,1500)}if(S.m==="S")RE=move(RE,3,.1*dt)}
- else if(S.m==="S"||(S.fdp&&S.m==="0"&&RE>4.6)){if(S.m==="S"&&RE>4.99)S.fdp=true;RE=move(RE,S.m==="S"?3:4.6,(RE>4.6?.4:.12)*dt)}
+ else if(S.m==="S"||(S.fdp&&S.m==="0"&&RE>4.6)){if(S.m==="S"&&RE>4.99){S.fdp=true;S.fd1=false;S.fdArm=false}const lim=S.m==="S"?((S.fdp||(S.fd1&&!S.fdArm))?4.6:3):4.6;RE=move(RE,lim,(RE>4.6?.4:.12)*dt)}
  else if(S.m==="D"){const w=RE;RE=move(RE,5,.12*dt);if(w<5&&RE>=5)tmp(16,1500)}
  else if(S.gdRel&&RE<5){RE=move(RE,5,.25*dt);if(RE>=5){S.gdRel=false;tmp(9,1500)}}
- if(S.m!=="0")S.gdRel=false;if(RE<=5.001||S.sur)S.ov=false;if(S.fdp&&(S.m==="D"||RE<=4.6001))S.fdp=false;
+ if(S.m!=="0")S.gdRel=false;if(RE<=5.001||S.sur)S.ov=false;if(S.fdp&&S.m==="D")S.fdp=false;if(S.fdp&&RE<=4.6001){S.fdp=false;S.fd1=true}if(S.fd1&&S.m!=="S")S.fdArm=true;if(RE>=4.99||S.m==="D"){S.fd1=false;S.fdArm=false}
  if(S.noRel&&RE>S.RE)RE=S.RE;S.RE=RE;if(S.CP<6.5)S.warn=(S.CP<6?"RP : pression CP < 6 bar"+(S.CP<5.5?" — desserrage interrompu (inépuisabilité).":"."):"Pression CP < 6,5 bar : vérifier les compresseurs (DisCP1/2, ZCP).");S.CG=move(S.CG,RE,Math.max(.02,Math.abs(RE-S.CG)*3*dt))}
 /* ---------- pupitre ---------- */
 const IMG={"1250":{w:1200,h:896},"1300":{w:1000,h:331}};
@@ -732,8 +733,9 @@ const EX=[
   recap:"Quand le RE est à 5 bars, le serrage commence par une première dépression automatique de 0,4 bar : le RE et la CG passent à 4,6 bars et les cylindres de frein reçoivent 0,4 bar (réservoir RPD). Pour serrer davantage, laissez M(FPB) sur S ; le palier s’obtient en revenant à 0."},
  {n:"Serrage gradué avec palier",lvl:"Intermédiaire",obj:"Serrer, faire un palier entre 3,8 et 4,3 bars, puis desserrer complètement.",
   steps:[{t:"Mettez M(FPB) sur S (serrage).",ok:()=>S.m==="S",h:"Un clic sur M(FPB) donne S."},
-   {t:"Attendez la première dépression : RE = CG = 4,6 bars.",ok:()=>S.RE<=4.65,h:"Laissez M(FPB) sur S quelques secondes."},
-   {t:"Faites un palier : M(FPB) sur 0 avec RE entre 3,8 et 4,3 bars.",ok:()=>S.m==="0"&&S.RE<=4.3&&S.RE>=3,h:"Un clic de plus sur M(FPB) ramène à 0 : faites-le avant 3,8 bars."},
+   {t:"Attendez la première dépression : RE = CG = 4,6 bars.",ok:()=>S.RE<=4.65,h:"La première dépression s’arrête seule à 4,6 bars, même si M(FPB) reste sur S."},
+   {t:"Allez au-delà de la première dépression : M(FPB) sur 0, puis de nouveau sur S, jusqu’à RE sous 4,3 bars.",ok:()=>S.m==="S"&&S.RE<=4.3,h:"Deux clics : 0 puis S. Sinon le RE reste à 4,6 bars."},
+    {t:"Faites un palier : M(FPB) sur 0 avec RE entre 3,8 et 4,3 bars.",ok:()=>S.m==="0"&&S.RE<=4.3&&S.RE>=3,h:"Un clic de plus sur M(FPB) ramène à 0 : faites-le avant 3,8 bars."},
    {t:"Vérifiez le freinage : « Cylindre de frein » au-dessus de 0 bar.",ok:()=>cfPct()>15,h:"Le niveau monte quand la CG baisse."},
    {t:"Desserrez : M(FPB) sur D jusqu’à RE = CG = 5,0 bars.",ok:()=>S.RE>=4.99&&S.CG>=4.99&&S.cfA<5,h:"Un clic de plus donne D (0, puis D)."}],
   traps:[{id:"deep",w:()=>EXS.step===2&&S.m==="0"&&S.RE<3.8&&S.RE>=3,msg:"Palier trop profond (RE sous 3,8 bars).",fix:"Revenez sur 0 plus tôt pour garder un serrage modéré.",pen:10}],
@@ -776,7 +778,7 @@ const EX=[
    {id:"p2",w:()=>EXS.step===1&&S.m==="0"&&EXS.d2&&S.RE>4.7,msg:"2e palier dépassé (RE au-dessus de 4,7 bars).",fix:"Revenez sur 0 plus tôt.",pen:5}],
   recap:"Au desserrage, le RE est alimenté tant que le manipulateur est sur la position desserrage ; en le relâchant, la pression du RE puis celle de la CG se stabilisent : c’est un palier de desserrage. On peut en enchaîner plusieurs jusqu’à 5 bars."},
  {n:"Parcours complet : serrage, palier, grand débit",lvl:"Avancé",cat:"Pratique",obj:"Enchaîner un serrage, un palier, un desserrage rapide avec BP(GD) et le retour à la marche.",
-  steps:[{t:"Serrez : M(FPB) sur S jusqu’à RE sous 4,5 bars.",ok:()=>S.RE<=4.5,h:"Un clic sur M(FPB) donne S."},
+  steps:[{t:"Serrez : première dépression (S puis 0), puis de nouveau S jusqu’à RE sous 4,5 bars.",ok:()=>S.RE<=4.5,h:"La première dépression s’arrête à 4,6 bars : ramenez sur 0, puis S de nouveau."},
    {t:"Palier : M(FPB) sur 0 avec RE entre 3,8 et 4,3 bars.",ok:()=>S.m==="0"&&S.RE>=3.8&&S.RE<=4.3,h:"Un clic de plus ramène à 0."},
    {t:"Desserrez vite : maintenez BP(GD).",ok:()=>S.gd,h:"BP(GD) est le bouton vert à reflet métallique."},
    {t:"Relâchez BP(GD) quand la CG dépasse 4,8 bars.",ok:()=>EXS.relCG!=null,h:"Surveillez la jauge CG."},
