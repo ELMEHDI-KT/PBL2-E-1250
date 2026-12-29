@@ -66,6 +66,7 @@
 
 
 
+
 <style>
 :root{--bg:#f6f8fa;--card:#fff;--tx:#17212b;--mut:#5a6775;--line:#c9d2dc;--acc:#c0362c;--air:#2f7fb8;--ok:#2e7d6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171e;--card:#18222c;--tx:#e8eef4;--mut:#9aa8b6;--line:#34414e;--acc:#ef6a5e;--air:#5ea8de;--ok:#4fb39b}}
@@ -562,7 +563,7 @@ function tick(dt){
  if(S.sur)RE=move(RE,5.4,.1*dt);
  else if(S.gd){RE=move(RE,5.15,.5*dt);S.gdRel=true;S.ov=true}
  else if(RE>5.001){if(S.m==="S"&&!S.ov)S.warn="Dépression pendant l’élimination de la surcharge : il faut refaire la surcharge.";RE=move(RE,5,(S.ov?.02:.06)*dt);if(RE<=5.02){RE=5;if(S.ov){S.ov=false;tmp(9,1500)}else tmp(19,1500)}if(S.m==="S")RE=move(RE,3,.1*dt)}
- else if(S.m==="S"||(S.fdp&&S.m==="0"&&RE>4.6)){if(S.m==="S"&&RE>4.99){S.fdp=true;S.fd1=false;S.fdArm=false}const lim=S.m==="S"?3:4.6;RE=move(RE,lim,(RE>4.6?.4:.12)*dt)}
+ else if(S.m==="S"||(S.fdp&&S.m==="0"&&RE>4.6)){if(S.m==="S"&&RE>4.99){S.fdp=true;S.fd1=false;S.fdArm=false;S.f11=now()+2400}const lim=S.m==="S"?3:4.6;RE=move(RE,lim,(RE>4.6?.4:.12)*dt)}
  else if(S.m==="D"){const w=RE;RE=move(RE,5,.12*dt);if(w<5&&RE>=5)tmp(16,1500)}
  else if(S.gdRel&&RE<5){RE=move(RE,5,.25*dt);if(RE>=5){S.gdRel=false;tmp(9,1500)}}
  if(S.m!=="0")S.gdRel=false;if(RE<=5.001||S.sur)S.ov=false;if(S.fdp&&S.m==="D")S.fdp=false;if(S.fdp&&RE<=4.6001){S.fdp=false;S.fd1=true}if(S.fd1&&S.m!=="S")S.fdArm=true;if(RE>=4.99||S.m==="D"){S.fd1=false;S.fdArm=false}
@@ -616,7 +617,7 @@ function build(){
  svg.querySelectorAll(".hs").forEach(g=>{const id=g.dataset.id;
   g.addEventListener("pointerdown",e=>{e.stopPropagation();if(place)return;if(id==="bpgd"){if(S.on){S.gd=true;S.tmp=null;note(id,"Bouton enfoncé")}else note(id,null)}else if(id==="bppcf"){if(S.on){S.pg=true;note(id,"Bouton maintenu")}else note(id,null)}});
   if(id==="mfpb"){g.style.touchAction="none";g.addEventListener("pointerdown",e=>{if(place||!S.on)return;S.tmp=null;const y0=e.clientY;
-    const setM=v=>{if(S.m===v)return;S.m=v;ci.mfpb=v==="0"?0:v==="S"?1:3;if(v==="S"&&S.RE>4.99){S.fdp=true;S.fd1=false;S.fdArm=false}note("mfpb","Position "+v+" ("+{S:"serrage","0":"repos",D:"desserrage"}[v]+")")};
+    const setM=v=>{if(S.m===v)return;S.m=v;ci.mfpb=v==="0"?0:v==="S"?1:3;if(v==="S"&&S.RE>4.99){S.fdp=true;S.fd1=false;S.fdArm=false;S.f11=now()+2400}note("mfpb","Position "+v+" ("+{S:"serrage","0":"repos",D:"desserrage"}[v]+")")};
     const mv=ev=>setM(ev.clientY-y0<-14?"D":"S"),up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);setM("0");note("mfpb","Relâché : retour automatique sur 0")};
     addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up);setM("S")})}
   g.addEventListener("click",()=>{if(!place&&id!=="bpgd"&&id!=="bppcf"&&id!=="mfpb")act(id)});
@@ -1328,10 +1329,10 @@ function showFrame(i){
   on.animate(ki,o);off.animate(ko,o)}
  layer=1-layer;shown=i;shownAt=now();
  $("cap").textContent=F[i].t+(i===11?" · RE et CG → 4,6 bar · CF → 0,4 bar":i===12?" · RE = CG = 4,6 bar · CF = 0,4 bar":"")+(slide?" ("+(i+1)+"/"+F.length+")":"")+(innerWidth<=600?" · touchez pour agrandir":"");$("ovi").src=F[i].d}
-function wantFrame(){let i=frameFor();if(S.tmp&&now()<S.tmp.u&&S.on&&!S.urg&&(S.z==="service"||S.tmp.i===20||S.tmp.i===26))i=S.tmp.i;return i}
+function wantFrame(){let i=frameFor();if(S.f11&&now()<S.f11&&S.on&&!S.urg&&S.z==="service")i=11;if(S.tmp&&now()<S.tmp.u&&S.on&&!S.urg&&(S.z==="service"||S.tmp.i===20||S.tmp.i===26))i=S.tmp.i;return i}
 function render(){
  const want=wantFrame(),dwell=(window.__cvOn&&window.__cvOn())?120:Math.min(4500,1500/SPD);
- if(slide){if(shown!==slideIdx)showFrame(slideIdx)}else if(shown<0||(want!==shown&&now()-shownAt>=dwell))showFrame(want);
+ if(slide){if(shown!==slideIdx)showFrame(slideIdx)}else if(shown<0||(want!==shown&&(now()-shownAt>=dwell||want===11)))showFrame(want);
  $("vRE").textContent=fp(S.RE)+" bar";$("vCG").textContent=fp(S.CG)+" bar";$("vCP").textContent=S.CP.toFixed(1).replace(".",",")+" bar";$("bCP").style.width=S.CP/10*100+"%";
  $("bRE").style.width=S.RE/6*100+"%";$("bCG").style.width=S.CG/6*100+"%";
  const cf=cfPct();$("vCF").textContent=cfBarV().toFixed(1).replace(".",",")+" bar";$("bCF").style.width=cf+"%";
