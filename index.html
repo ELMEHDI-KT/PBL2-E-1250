@@ -68,6 +68,7 @@
 
 
 
+
 <style>
 :root{--bg:#f6f8fa;--card:#fff;--tx:#17212b;--mut:#5a6775;--line:#c9d2dc;--acc:#c0362c;--air:#2f7fb8;--ok:#2e7d6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171e;--card:#18222c;--tx:#e8eef4;--mut:#9aa8b6;--line:#34414e;--acc:#ef6a5e;--air:#5ea8de;--ok:#4fb39b}}
@@ -563,7 +564,7 @@ function tick(dt){
  let RE=S.RE;S.warn="";
  if(S.sur)RE=move(RE,5.4,.1*dt);
  else if(S.gd){RE=move(RE,5.15,.5*dt);S.gdRel=true;S.ov=true}
- else if(RE>5.001){if(S.m==="S"&&!S.ov)S.warn="Dépression pendant l’élimination de la surcharge : il faut refaire la surcharge.";RE=move(RE,5,(S.ov?.02:.06)*dt);if(RE<=5.02){RE=5;if(S.ov){S.ov=false;tmp(9,1500)}else tmp(19,1500)}if(S.m==="S")RE=move(RE,3,.1*dt)}
+ else if(RE>5.001){if(S.m==="S"&&!S.ov)S.warn="Dépression pendant l’élimination de la surcharge : il faut refaire la surcharge.";RE=move(RE,5,(S.ov?.012:.06)*dt);if(RE<=5.02){RE=5;if(S.ov){S.ov=false;tmp(9,1500)}else tmp(19,1500)}if(S.m==="S")RE=move(RE,3,.1*dt)}
  else if(S.m==="S"||(S.fdp&&S.m==="0"&&RE>4.6)){if(S.m==="S"&&RE>4.99){S.fdp=true;S.fd1=false;S.fdArm=false;S.f11=now()+2400}const lim=S.m==="S"?3:4.6;RE=move(RE,lim,(RE>4.6?.4:.12)*dt)}
  else if(S.m==="D"){const w=RE;RE=move(RE,5,.12*dt);if(w<5&&RE>=5)tmp(16,1500)}
  else if(S.gdRel&&RE<5){RE=move(RE,5,.25*dt);if(RE>=5){S.gdRel=false;tmp(9,1500)}}
@@ -704,7 +705,7 @@ function triggerZoom(p,i){const tok=++zTok;if(!zoomAuto||p<0||p===i||[0,2,26].in
 
 const GS={t0:0,call:null,end:0,key:""};
 function gsmrPhase(){if(!S.on)return"off";const t=(now()-GS.t0)/1000;return t<2?"init":t<5.5?"search":"ok"}
-function gsmrStatus(){return S.on?"Écran ETCS : saisie de l’ID conducteur, vitesse 0 km/h, heure "+new Date().toLocaleTimeString("fr-FR",{hour12:false})+".":"Écran éteint."} function gsmrSvg(){return `<g id="gG" transform="matrix(.962 .0193 .0952 .988 340 189)" style="display:none"><g id="gC"></g></g>`}
+function gsmrStatus(){return S.on?"Écran ETCS : saisie de l’ID conducteur, vitesse 0 km/h, heure "+new Date().toLocaleTimeString("fr-FR",{hour12:false})+".":"Écran éteint."} function gsmrSvg(){return `<g id="gK" transform="matrix(.962 .0193 .0952 .988 340 189)" style="pointer-events:none"><defs><radialGradient id="gkg" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ff9fcd"/><stop offset=".6" stop-color="#ee3f93"/><stop offset="1" stop-color="#a8135f"/></radialGradient></defs>`+[16,34,52].map(y=>`<rect x="183" y="${y-6.5}" width="12" height="13" rx="3.2" fill="url(#gkg)" stroke="#6b0b3b" stroke-width=".8"/><ellipse cx="187.5" cy="${y-3.6}" rx="3.2" ry="1.6" fill="#fff" fill-opacity=".5"/>`).join("")+`</g><g id="gG" transform="matrix(.962 .0193 .0952 .988 340 189)" style="display:none"><g id="gC"></g></g>`}
 function setGsmr(){
  const g=$("gG");if(!g)return;if(!S.on){g.style.display="none";GS.key="";return}g.style.display="";
  const hms=new Date().toLocaleTimeString("fr-FR",{hour12:false});if(hms===GS.key)return;GS.key=hms;
